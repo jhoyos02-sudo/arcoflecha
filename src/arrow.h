@@ -6,6 +6,7 @@
 #include "game.h"
 
 class Game;
+class Texture;
 
 class Arrow 
 {

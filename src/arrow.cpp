@@ -13,7 +13,11 @@ bool
 Arrow::update(float delta) {
 	mobileObject::update(delta);
 
-	game->checkCollision(Rectangle(hitbox.getTopLeftCorner() + Point2D<>(100, 0), .5, .5));
+	game->checkCollision(hitbox);
 
-	return !((hitbox.getTopLeftCorner().getX() + hitbox.getWidth()) > Game::WINDOW_WIDTH);
+	if (hitbox.getTopLeftCorner().getX() + hitbox.getWidth() > Game::WINDOW_WIDTH) {
+		return false;
+	}
+
+	return true;
 }

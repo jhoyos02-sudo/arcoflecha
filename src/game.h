@@ -46,8 +46,10 @@ public:
 	static constexpr int SCORE_X = 900;
 	static constexpr int SCORE_Y = 900;
 
-	static constexpr float SCALE_FACTOR = 0.5f;
-	static constexpr float BUTTERFLY_SIZE_FACTOR = 1.3f;
+	static constexpr float ESCALA_ARCOFLECHA = 0.3f;
+	static constexpr float ARCOFLECHA_OFFSET = 5; // Offset para centrar la flecha en el arco
+	static constexpr float ESCALA_GLOBOS = 0.4f;
+	static constexpr float ESCALA_MARIPOSA = 0.7f;
 
 	static constexpr float COTA_INF_VEL = 0.2f;
 	static constexpr float COTA_SUP_VEL = 0.5f;

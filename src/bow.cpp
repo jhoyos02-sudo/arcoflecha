@@ -6,32 +6,36 @@
 using namespace std;
 
 Bow::Bow(const Rectangle& hit, const Vector2D<float>& vel, Texture* text)
-	: sceneObject(hit, text, nullptr), armado(false), disparaFlecha(false), numFlechas(0), velocidad(vel) { }
+	: sceneObject(hit, text, nullptr), armado(false), disparaFlecha(false), numFlechas(0), direccion(vel) {}
 
 void
 Bow::handleEvent(const SDL_Event& event) {
 	if (event.type == SDL_EVENT_KEY_DOWN) {
+		//Manejo de inputs
 		switch (event.key.key) {
 		case SDLK_UP:
-			velocidad = Vector2D<float>(0, -1);
+			direccion = Vector2D<float>(0, -1);
 			break;
+
 		case SDLK_DOWN:
-			velocidad = Vector2D<float>(0, 1); 
+			direccion = Vector2D<float>(0, 1);
 			break;
+
 		case SDLK_LEFT:
-			if (numFlechas>0) armado = true;
+			if (numFlechas > 0) armado = true;
 			break;
+
 		case SDLK_RIGHT:
 			if (armado) {
 				armado = false;
 				disparaFlecha = true;
 			}
 			break;
-		default:
-			break;
+
+		default: direccion = Vector2D<float>(0, 0);
 		}
 	}
-	else velocidad = Vector2D<float>(0, 0);
+	else direccion = Vector2D<float>(0, 0);
 }
 
 void
@@ -41,9 +45,13 @@ Bow::render() const {
 
 bool
 Bow::update(float delta){
-	if (hitbox.getTopLeftCorner().getY() + hitbox.getHeight() + velocidad.getY() * delta * VEL < Game::WINDOW_HEIGHT && 
-		hitbox.getTopLeftCorner().getY() + velocidad.getY() * delta * VEL > 0) 
-		hitbox.move(velocidad * delta * VEL);
+	float sigPosY = hitbox.moved(direccion * delta).getTopLeftCorner().getY();
+	
+	// Comprueba que bow no se salga de los limites
+	if (sigPosY >= 0 && sigPosY + hitbox.getHeight() <= Game::WINDOW_HEIGHT) {
+		hitbox.move(direccion * delta);
+	}
+
 	return true;
 }
 
@@ -53,4 +61,7 @@ Bow::arrowShot() {
 	numFlechas--;
 }
 
-
+Vector2D<float>
+Bow::getPos() const {
+	return hitbox.getTopLeftCorner();
+}

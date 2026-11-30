@@ -6,13 +6,13 @@
 #include "rectangle.h"
 #include "mobileObject.h"
 
-class Game;
+class PlayState;
 
 class Arrow : public mobileObject {
 private:
 
 public:
-	Arrow(Game* g, const Rectangle& hit, const Vector2D<float>& vel, Texture* text);
+	Arrow(PlayState* g, const Rectangle& hit, const Vector2D<float>& vel, Texture* text);
 	void render() const override;
 	bool update(float delta) override;
 };

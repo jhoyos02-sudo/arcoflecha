@@ -1,5 +1,5 @@
 #include "sceneObject.h"
 
-void sceneObject::render() const { textura->render(hitbox.to_sdl()); }
+void SceneObject::render() const { textura->render(hitbox.to_sdl()); }
 
-bool sceneObject::update(float) { return true; }
+bool SceneObject::update(float) { return true; }

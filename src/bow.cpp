@@ -6,7 +6,7 @@
 using namespace std;
 
 Bow::Bow(const Rectangle& hit, const Vector2D<float>& vel, Texture* text)
-	: sceneObject(hit, text, nullptr), armado(false), disparaFlecha(false), numFlechas(0), direccion(vel) {}
+	: SceneObject(hit, text, nullptr), armado(false), disparaFlecha(false), numFlechas(0), direccion(vel) {}
 
 void
 Bow::handleEvent(const SDL_Event& event) {

@@ -4,13 +4,13 @@
 #include "rectangle.h"
 #include "gameObject.h"
 
-class sceneObject : public gameObject
+class SceneObject : public GameObject
 {
 protected:
 	Rectangle hitbox;
 
 public:
-	sceneObject(Rectangle h, Texture* text, Game* g) :gameObject(g, text), hitbox(h) {}
+	SceneObject(Rectangle h, Texture* text, Game* g) :GameObject(g, text), hitbox(h) {}
 
 	void render() const override;
 	bool update(float delta) override;
@@ -18,4 +18,3 @@ public:
 };
 
 #endif // SCENE_OBJECT_H
-

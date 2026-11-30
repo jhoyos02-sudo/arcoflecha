@@ -6,7 +6,7 @@
 
 constexpr float const VEL = 0.5f;
 
-class Bow : public sceneObject {
+class Bow : public SceneObject {
 private:
 	Vector2D<float> direccion;
 	bool armado;

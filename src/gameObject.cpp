@@ -1,6 +1,6 @@
 #include "gameObject.h"
 
 void
-gameObject::render() const {
+GameObject::render() const {
 	textura->render();
 }

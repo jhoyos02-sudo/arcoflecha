@@ -11,8 +11,10 @@ protected:
 	Game* game;
 	std::list<GameObject*> listaObjetos;
 	std::list<EventHandler*> listaEventos;
+	int nivel;
 
 public:
+
 	virtual void render() const;
 	virtual void update(float delta);
 	virtual void handleEvent(const SDL_Event& evento);

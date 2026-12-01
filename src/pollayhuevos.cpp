@@ -245,39 +245,7 @@ Game::run()
 	}
 }
 
-void
-Game::loadLevel(int levelNumber) {
-	// Construye el nombre del archivo en char
-	string lectura;
-	int maxArrows = 0;
-	ifstream archivo(LEVEL_ROOT + std::to_string(levelNumber) + ".txt");
 
-	if (archivo.is_open()) {
-		while (!archivo.eof()) {
-			archivo >> lectura;
-			if (lectura == "arrows") archivo >> maxArrows;
-			else if (lectura == "baldelay") archivo >> globoRetardo;
-			else if (lectura == "goal") archivo >> objetivo;
-			else if (lectura == "bgcolor") archivo >> bgColor.rojo >> bgColor.verde >> bgColor.azul;
-			else if (lectura == "balspeed") archivo >> globoVel;
-			else if (lectura == "butterflies") archivo >> numMariposas;
-			else archivo.ignore();
-		}
-
-		if (maxArrows != 0 && globoRetardo != 0) {
-			arco->loadArrows(maxArrows);
-		}
-
-		else {
-			throw FileFormatError(LEVEL_ROOT + std::to_string(levelNumber) + ".txt", "Formato no válido");
-		}
-	}
-
-	else {
-		archivo.close();
-		throw FileNotFoundError(LEVEL_ROOT + std::to_string(levelNumber) + ".txt");
-	}
-}
 
 void
 Game::handleEvents()

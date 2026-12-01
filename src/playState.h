@@ -3,6 +3,9 @@
 
 #include <list>
 #include <random>
+#include <fstream>
+#include <string>
+
 #include "gameState.h"
 #include "rectangle.h"
 #include "sceneObject.h"
@@ -10,6 +13,8 @@
 #include "balloon.h"
 #include "butterfly.h"
 #include "arrow.h"
+#include "fileFormatError.h"
+#include "fileNotFoundError.h"
 
 class PlayState: public GameState {
 private:
@@ -41,9 +46,13 @@ public:
 	static constexpr int SCORE_X = 900;
 	static constexpr int SCORE_Y = 900;
 	static constexpr float END_TIME = 2000;
+	static constexpr const char* const WINDOW_TITLE = "Bow & Arrow 3.0";
+	static constexpr const char* IMAGE_ROOT = "../assets/images/";
+	static constexpr const char* LEVEL_ROOT = "../assets/levels/";
 
 	PlayState();
 	void checkCollision(const Rectangle& rect);
+	void loadLevel(int level);
 };
 
 

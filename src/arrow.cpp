@@ -1,7 +1,7 @@
 #include "arrow.h"
 #include "game.h"
 
-Arrow::Arrow(Game* g, const Rectangle& hit, const Vector2D<float>& vel, Texture* text)
+Arrow::Arrow(PlayState* g, const Rectangle& hit, const Vector2D<float>& vel, Texture* text)
 	: mobileObject(vel, hit, text, g) {}
 
 void

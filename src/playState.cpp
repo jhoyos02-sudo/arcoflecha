@@ -21,8 +21,6 @@ using namespace std;
 PlayState::PlayState(Game* g, int firstLevel, int initialScore)
 	: GameState(g), random(random_device()()), level(firstLevel), score(initialScore)
 {
-	// El nivel se lee antes de crear objetos: si falla, la excepción sale
-	// del constructor sin que haya objetos que destruir
 	loadLevel();
 
 	createBow();
@@ -32,8 +30,6 @@ PlayState::PlayState(Game* g, int firstLevel, int initialScore)
 
 PlayState::~PlayState()
 {
-	// Los objetos se destruyen aquí (y no en ~GameState) mientras
-	// sceneObjects sigue existiendo, pues sus destructores se quitan de ella
 	clearObjects();
 }
 
@@ -96,10 +92,6 @@ PlayState::removeObject(SceneObject::SceneIterator it)
 	sceneObjects.erase(it);
 }
 
-//
-// Carga de niveles
-//
-
 string
 PlayState::levelPath(int levelNumber)
 {
@@ -128,7 +120,7 @@ PlayState::readColor(istream& in)
 	return true;
 }
 
-// Procesa una opción del nivel. Devuelve false si sus parámetros no son válidos
+
 bool
 PlayState::readOption(const string& key, istream& in)
 {
@@ -139,7 +131,7 @@ PlayState::readOption(const string& key, istream& in)
 	if (key == "butterflies") return bool(in >> numButterflies) && numButterflies >= 0;
 	if (key == "bgcolor") return readColor(in);
 
-	return true; // Palabra no reconocida: se ignora sin avisar
+	return true; 
 }
 
 void
@@ -159,7 +151,7 @@ PlayState::loadLevel()
 		string key;
 
 		if (!(in >> key) || key[0] == '#')
-			continue; // Línea vacía o comentario
+			continue; 
 
 		if (!readOption(key, in))
 			throw FileFormatError(path, to_string(lineNumber));
@@ -169,10 +161,6 @@ PlayState::loadLevel()
 	if (startArrows <= 0 || balloonDelay <= 0)
 		throw FileFormatError(path, to_string(lineNumber));
 }
-
-//
-// Creación de objetos
-//
 
 void
 PlayState::createBow()
@@ -199,7 +187,6 @@ PlayState::spawnBalloon()
 		uniform_real_distribution<float>(BALLOON_SPEED_MIN_FACTOR, BALLOON_SPEED_MAX_FACTOR)(random);
 	const int color = uniform_int_distribution<int>(0, texture->getNumRows() - 1)(random);
 
-	// Aparece justo bajo el borde inferior
 	const Rectangle area(Point2D<>(static_cast<float>(x), static_cast<float>(Game::WINDOW_HEIGHT)), width, height);
 	addObject(new Balloon(this, area, Vector2D<float>(0, -speed), color, texture));
 }
@@ -233,7 +220,6 @@ PlayState::shootArrow(const Rectangle& bowBox)
 
 	const float width = arrowTexture->getFrameWidth() * Game::ESCALA_ARCOFLECHA;
 	const float height = arrowTexture->getFrameHeight() * Game::ESCALA_ARCOFLECHA;
-	// Centra la flecha verticalmente en el arco
 	const float centeredY = (bowTexture->getFrameHeight() - arrowTexture->getFrameHeight())
 	                        * Game::ESCALA_ARCOFLECHA / 2.0f;
 
@@ -243,10 +229,6 @@ PlayState::shootArrow(const Rectangle& bowBox)
 
 	addObject(new Arrow(this, area, Vector2D<float>(ARROW_SPEED, 0), arrowTexture));
 }
-
-//
-// Bucle del estado
-//
 
 void
 PlayState::update(float delta)
@@ -259,13 +241,11 @@ PlayState::update(float delta)
 		spawnBalloon();
 	}
 
-	// Estas transiciones pueden reemplazar este estado: nada después
 	if (levelUpRequested || (goal > 0 && score >= goal)) {
 		levelUpRequested = false;
 		goToNextLevel();
 	}
-	else
-		checkOutOfArrows(delta);
+	else checkOutOfArrows(delta);
 }
 
 void
@@ -276,7 +256,7 @@ PlayState::goToNextLevel()
 	if (levelExists(level + 1))
 		g->replaceState(new PlayState(g, level + 1, score));
 	else
-		g->replaceState(new EndState(g, level, score)); // Victoria: no quedan niveles
+		g->replaceState(new EndState(g, level, score));
 }
 
 void
@@ -285,7 +265,6 @@ PlayState::checkOutOfArrows(float delta)
 	if (bow->getNumArrows() > 0)
 		return;
 
-	// Sin flechas: margen para que la última acabe su recorrido
 	endTimer += delta;
 	if (endTimer >= END_TIME)
 		getGame()->replaceState(new EndState(getGame(), level, score));
@@ -303,7 +282,7 @@ PlayState::handleEvent(const SDL_Event& event)
 void
 PlayState::pause()
 {
-	bow->stop(); // las teclas se soltarán con la pausa activa
+	bow->stop(); 
 	getGame()->pushState(new PauseState(getGame(), this));
 }
 
@@ -330,8 +309,8 @@ PlayState::spawnReward(const Rectangle& origin)
 		return;
 
 	Texture* texture = getGame()->getTexture(Game::REWARDS);
-	const float width = texture->getFrameWidth() * 0.5f;
-	const float height = texture->getFrameHeight() * 0.5f;
+	const float width = texture->getFrameWidth() * REWARD_SIZE;
+	const float height = texture->getFrameHeight() * REWARD_SIZE;
 	const Point2D<> center = origin.getTopLeftCorner() +
 							 Vector2D<float>(origin.getWidth() / 2, origin.getHeight() / 2);
 	const Rectangle area(Point2D<>(center.getX() - width / 2, center.getY() - height / 2), width, height);
@@ -348,10 +327,6 @@ PlayState::applyReward(Reward::Type type)
 	else
 		bow->addArrows(3);
 }
-
-//
-// Renderizado
-//
 
 void
 PlayState::render() const

@@ -26,7 +26,7 @@ constexpr array<TextureSpec, Game::NUM_TEXTURES> textureList{
 	TextureSpec{ "balloons.png", 7, 6 },
 	TextureSpec{ "digits.png", 1, 10 },
 	TextureSpec{ "butterfly.png", 4, 10 },
-	TextureSpec{ "rewards.png", 2, 4 },
+	TextureSpec{ "rewards.png", 10, 8 },
 	{ "menu_background.png" },
 	{ "nivel.png" },
 	{ "puntuacion.png" },

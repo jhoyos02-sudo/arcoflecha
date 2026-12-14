@@ -3,7 +3,6 @@
 
 #include "menuState.h"
 
-/// Menú de fin de partida (nivel alcanzado y puntuación; volver al menú o salir)
 class EndState : public MenuState
 {
 	int level;

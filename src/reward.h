@@ -21,7 +21,6 @@ private:
 	Type type;
 	float frameTimer = 0;
 	int frame = 0;
-	double angle = 0;
 	bool collected = false;
 
 public:

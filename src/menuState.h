@@ -5,10 +5,6 @@
 #include "game.h"
 #include "gameState.h"
 
-/**
- * Base de los estados de menú: fondo a pantalla completa y botones
- * apilados verticalmente y centrados.
- */
 class MenuState : public GameState
 {
 	static constexpr float FIRST_BUTTON_Y = 300;
@@ -21,7 +17,6 @@ protected:
 
 	void addBackground(Game::TextureName texture);
 	void addImage(Game::TextureName texture, float x, float y);
-	// Añade un botón bajo el último y lo registra como oyente de eventos
 	Button* addButton(Game::TextureName texture);
 };
 

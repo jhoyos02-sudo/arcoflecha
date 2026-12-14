@@ -23,7 +23,7 @@ void
 Reward::render() const
 {
 	const int row = type == Type::LEVEL_UP ? 0 : 1;
-	textura->renderFrame(hitbox.to_sdl(), row, frame, angle);
+	textura->renderFrame(hitbox.to_sdl(), row, frame);
 }
 
 bool
@@ -34,7 +34,6 @@ Reward::update(float delta)
 
 	hitbox.move(Vector2D<float>(0, SPEED * delta));
 	frameTimer += delta;
-	angle += delta * 0.18;
 
 	if (frameTimer >= FRAME_PERIOD) {
 		frameTimer -= FRAME_PERIOD;

@@ -25,8 +25,8 @@ EndState::EndState(Game* g, int reachedLevel, int finalScore)
 	: MenuState(g), level(reachedLevel), score(finalScore)
 {
 	addBackground(Game::MENU_BACKGROUND);
-	addImage(Game::LEVEL_LABEL, 400, 130);
-	addImage(Game::SCORE_LABEL, 400, 200);
+	addImage(Game::LEVEL_LABEL, 450, 530);
+	addImage(Game::SCORE_LABEL, 450, 600);
 	addButton(Game::BUTTON_MAIN_MENU)->connect([g]() { g->replaceState(new MainMenuState(g)); });
 	addButton(Game::BUTTON_EXIT)->connect([g]() { g->quit(); });
 }
@@ -35,6 +35,6 @@ void
 EndState::render() const
 {
 	MenuState::render();
-	renderNumber(getGame(), level, 700, 139);
-	renderNumber(getGame(), score, 700, 209);
+	renderNumber(getGame(), level, 750, 530);
+	renderNumber(getGame(), score, 750, 600);
 }

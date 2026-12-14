@@ -39,7 +39,8 @@ private:
 	static constexpr float SCORE_Y = 10;
 	static constexpr float ARROWS_X = 100;
 	static constexpr float ARROWS_Y_OFFSET = 50;
-	static constexpr double ARROW_ICON_ANGLE = 90.0;
+	static constexpr float ARROW_ICON_ANGLE = 90.0;
+	static constexpr float REWARD_SIZE = 1.2;
 
 	std::list<SceneObject*> sceneObjects;
 	Bow* bow = nullptr;

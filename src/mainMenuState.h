@@ -3,7 +3,6 @@
 
 #include "menuState.h"
 
-/// Menú principal: nueva partida, cargar partida y salir
 class MainMenuState : public MenuState
 {
 public:

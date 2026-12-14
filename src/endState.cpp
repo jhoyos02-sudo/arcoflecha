@@ -1,6 +1,10 @@
 #include "endState.h"
 
+#include <utility>
+
+#include "button.h"
 #include "game.h"
+#include "label.h"
 #include "mainMenuState.h"
 
 namespace
@@ -22,19 +26,39 @@ renderNumber(Game* game, int number, float right, float y)
 }
 
 EndState::EndState(Game* g, int reachedLevel, int finalScore)
-	: MenuState(g), level(reachedLevel), score(finalScore)
+	: GameState(g), level(reachedLevel), score(finalScore)
 {
-	addBackground(Game::MENU_BACKGROUND);
-	addImage(Game::LEVEL_LABEL, 450, 530);
-	addImage(Game::SCORE_LABEL, 450, 600);
-	addButton(Game::BUTTON_MAIN_MENU)->connect([g]() { g->replaceState(new MainMenuState(g)); });
-	addButton(Game::BUTTON_EXIT)->connect([g]() { g->quit(); });
+	addObject(new Label(this, g->getTexture(Game::MENU_BACKGROUND),
+						Rectangle(Point2D<>(0, 0), Game::WINDOW_WIDTH, Game::WINDOW_HEIGHT)));
+
+	for (const auto& [textureName, y] : { std::pair{ Game::LEVEL_LABEL, 530.0f },
+										 std::pair{ Game::SCORE_LABEL, 600.0f } }) {
+		Texture* texture = g->getTexture(textureName);
+		addObject(new Label(this, texture,
+						   Rectangle(Point2D<>(450, y), texture->getFrameWidth(), texture->getFrameHeight())));
+	}
+
+	float buttonY = 300;
+	for (Game::TextureName textureName : { Game::BUTTON_MAIN_MENU, Game::BUTTON_EXIT }) {
+		Texture* texture = g->getTexture(textureName);
+		const float width = texture->getFrameWidth();
+		const float height = texture->getFrameHeight();
+		Button* button = new Button(this, texture,
+			Rectangle(Point2D<>((Game::WINDOW_WIDTH - width) / 2, buttonY), width, height));
+		buttonY += height + 30;
+		addObject(button);
+		addEventListener(button);
+		if (textureName == Game::BUTTON_MAIN_MENU)
+			button->connect([g]() { g->replaceState(new MainMenuState(g)); });
+		else
+			button->connect([g]() { g->quit(); });
+	}
 }
 
 void
 EndState::render() const
 {
-	MenuState::render();
+	GameState::render();
 	renderNumber(getGame(), level, 750, 530);
 	renderNumber(getGame(), score, 750, 600);
 }

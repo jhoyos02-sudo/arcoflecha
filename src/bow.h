@@ -6,11 +6,6 @@
 #include "eventHandler.h"
 #include "sceneObject.h"
 #include "vector2D.h"
-
-/**
- * Arco del jugador. Se mueve en vertical con ↑ y ↓, se arma con ← y
- * dispara con →.
- */
 class Bow : public SceneObject, public EventHandler
 {
 	static constexpr float SPEED = 1.0f; // px/ms
@@ -29,8 +24,6 @@ public:
 	void handleEvent(const SDL_Event& event) override;
 	void render() const override;
 	bool update(float delta) override;
-
-	// Detiene el movimiento (p. ej. al pausar el juego)
 	void stop();
 
 	int getNumArrows() const { return numArrows; }

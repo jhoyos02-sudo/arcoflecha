@@ -1,7 +1,3 @@
-//
-// Cuadro de diálogo reutilizable de apertura o guardado de archivo
-//
-
 #include "fileDialog.h"
 
 #include <cstdlib>
@@ -52,12 +48,6 @@ FileDialog::saveFile(Callback cb)
 void
 FileDialog::dialogCallback(void* userdata, const char* const* fileList, int)
 {
-	// Esta función podría ejecutarse en un hilo distinto según la
-	// documentación (y así ocurre en Windows), así que hay que evitar
-	// modificar el estado aquí para evitar problemas de concurrencia
-	// (TPV2). Se fija un booleano atómico y el callback se ejecuta en
-	// el método update, en el hilo principal.
-
 	FileDialog* self = static_cast<FileDialog*>(userdata);
 
 	if (fileList != nullptr && *fileList != nullptr) {
@@ -72,7 +62,6 @@ FileDialog::dialogCallback(void* userdata, const char* const* fileList, int)
 void
 FileDialog::render() const
 {
-	// No pinta nada
 }
 
 bool

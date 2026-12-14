@@ -8,11 +8,6 @@
 #include "gameStateMachine.h"
 #include "texture.h"
 
-/**
- * Aplicación SDL: ventana, renderizador, texturas y bucle principal.
- * Los estados del juego se manejan a través de la pila heredada
- * (de forma privada) de GameStateMachine.
- */
 class Game : private GameStateMachine
 {
 public:
@@ -37,16 +32,13 @@ public:
 		NUM_TEXTURES
 	};
 
-	// Número de actualizaciones por segundo
 	static constexpr int FRAME_RATE = 30;
-	// Periodo entre actualizaciones en milisegundos
 	static constexpr int FRAME_PERIOD = 1000 / FRAME_RATE;
-	// Tamaño real de la ventana
 	static constexpr int WINDOW_WIDTH = 1200;
 	static constexpr int WINDOW_HEIGHT = 900;
 
 	static constexpr float ESCALA_ARCOFLECHA = 0.3f;
-	static constexpr float ARCOFLECHA_OFFSET = 5; // Offset para centrar la flecha en el arco
+	static constexpr float ARCOFLECHA_OFFSET = 5;
 	static constexpr float ESCALA_GLOBOS = 0.4f;
 	static constexpr float ESCALA_MARIPOSA = 0.7f;
 
@@ -75,7 +67,6 @@ public:
 	Game(const Game&) = delete;
 	Game& operator=(const Game&) = delete;
 
-	// Manejo de la pila de estados
 	using GameStateMachine::pushState;
 	using GameStateMachine::replaceState;
 	using GameStateMachine::popState;
@@ -83,12 +74,9 @@ public:
 	Texture* getTexture(TextureName name) const;
 	SDL_Window* getWindow() const;
 
-	// Rellena toda la pantalla con un color (para los fondos de los estados)
 	void fillBackground(SDL_Color color) const;
 
-	// Pide terminar la aplicación
 	void quit();
-	// Bucle principal
 	void run();
 };
 

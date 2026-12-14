@@ -1,9 +1,9 @@
 #ifndef END_STATE_H
 #define END_STATE_H
 
-#include "menuState.h"
+#include "gameState.h"
 
-class EndState : public MenuState
+class EndState : public GameState
 {
 	int level;
 	int score;

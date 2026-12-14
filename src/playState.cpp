@@ -156,8 +156,6 @@ PlayState::loadLevel()
 		if (!readOption(key, in))
 			throw FileFormatError(path, to_string(lineNumber));
 	}
-
-	// arrows y baldelay son obligatorios
 	if (startArrows <= 0 || balloonDelay <= 0)
 		throw FileFormatError(path, to_string(lineNumber));
 }

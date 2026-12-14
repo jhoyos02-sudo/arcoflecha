@@ -15,10 +15,6 @@
 
 class Bow;
 
-/**
- * Estado de la partida propiamente dicha. Mantiene, además de la lista de
- * objetos de GameState, la lista de objetos de la escena (para colisiones).
- */
 class PlayState : public GameState
 {
 public:
@@ -26,15 +22,15 @@ public:
 	static constexpr int BUTTERFLY_PENALTY = 3;
 
 private:
-	friend class SceneObject; // para removeObject
+	friend class SceneObject;
 
 	static constexpr int BOW_X = 50;
 	static constexpr int BALLOON_MARGIN = 40;
-	static constexpr float BALLOON_SPEED_DEFAULT = 0.7f; // px/ms si el nivel no da balspeed
+	static constexpr float BALLOON_SPEED_DEFAULT = 0.7f;
 	static constexpr float BALLOON_SPEED_MIN_FACTOR = 0.5f;
 	static constexpr float BALLOON_SPEED_MAX_FACTOR = 1.5f;
-	static constexpr float ARROW_SPEED = 1.0f; // px/ms
-	static constexpr float END_TIME = 2000;    // ms de gracia tras la última flecha
+	static constexpr float ARROW_SPEED = 1.0f;
+	static constexpr float END_TIME = 2000;
 	static constexpr float SCORE_RIGHT_X = 1030;
 	static constexpr float SCORE_Y = 10;
 	static constexpr float ARROWS_X = 100;
@@ -49,10 +45,9 @@ private:
 	int level;
 	int score;
 
-	// Parámetros leídos del archivo de nivel
 	int startArrows = 0;
-	float balloonDelay = 0; // ms entre globos
-	int goal = 0;           // 0: nunca se pasa de nivel
+	float balloonDelay = 0;
+	int goal = 0; 
 	float balloonBaseSpeed = BALLOON_SPEED_DEFAULT;
 	int numButterflies = 0;
 	SDL_Color background{ 0, 170, 85, SDL_ALPHA_OPAQUE };
@@ -79,7 +74,6 @@ private:
 	void renderScore() const;
 	void renderArrowCounter() const;
 
-	// Lo llama el destructor de SceneObject
 	void removeObject(SceneObject::SceneIterator it);
 
 public:
@@ -90,18 +84,14 @@ public:
 	void saveToFile(const std::string& path) const;
 
 	using GameState::addObject;
-	// Añade el objeto al estado y a la lista de la escena
 	void addObject(SceneObject* object);
 
 	void update(float delta) override;
 	void render() const override;
 	void handleEvent(const SDL_Event& event) override;
 
-	// Comprueba si el rectángulo choca con algún objeto de la escena
 	bool checkCollision(const Rectangle& rect);
-	// Lanza una flecha desde el arco que ocupa bowBox
 	void shootArrow(const Rectangle& bowBox);
-	// Suma (o resta) puntos; la puntuación nunca baja de cero
 	void addScore(int points);
 	void spawnReward(const Rectangle& origin);
 	void applyReward(Reward::Type type);

@@ -4,15 +4,37 @@
 
 #include <SDL3/SDL.h>
 
+#include "button.h"
 #include "fileDialog.h"
 #include "game.h"
+#include "label.h"
 #include "mainMenuState.h"
 #include "playState.h"
 
-PauseState::PauseState(Game* g, PlayState* currentPlayState)
-	: MenuState(g), playState(currentPlayState)
+namespace
 {
-	addBackground(Game::MENU_BACKGROUND);
+constexpr float FIRST_BUTTON_Y = 300;
+constexpr float BUTTON_GAP = 30;
+}
+
+PauseState::PauseState(Game* g, PlayState* currentPlayState)
+	: GameState(g), playState(currentPlayState)
+{
+	addObject(new Label(this, g->getTexture(Game::MENU_BACKGROUND),
+						Rectangle(Point2D<>(0, 0), Game::WINDOW_WIDTH, Game::WINDOW_HEIGHT)));
+
+	float buttonY = FIRST_BUTTON_Y;
+	auto addButton = [this, g, &buttonY](Game::TextureName textureName) {
+		Texture* texture = g->getTexture(textureName);
+		const float width = texture->getFrameWidth();
+		const float height = texture->getFrameHeight();
+		Button* button = new Button(this, texture,
+			Rectangle(Point2D<>((Game::WINDOW_WIDTH - width) / 2, buttonY), width, height));
+		buttonY += height + BUTTON_GAP;
+		addObject(button);
+		addEventListener(button);
+		return button;
+	};
 
 	addButton(Game::BUTTON_RESUME)->connect([g]() { g->popState(); });
 	addButton(Game::BUTTON_SAVE_GAME)->connect([this, g]() {

@@ -10,7 +10,6 @@ using namespace std;
 
 namespace
 {
-// Especificación de las texturas a cargar y su rejilla de frames
 struct TextureSpec
 {
 	const char* name;
@@ -18,7 +17,6 @@ struct TextureSpec
 	int ncols = 1;
 };
 
-// Debe seguir el orden de Game::TextureName
 constexpr array<TextureSpec, Game::NUM_TEXTURES> textureList{
 	TextureSpec{ "bow.png", 1, 2 },
 	{ "arrow.png" },
@@ -50,7 +48,6 @@ Game::Game()
 		throw error;
 	}
 
-	// Permite usar capas translúcidas
 	SDL_SetRenderDrawBlendMode(renderer, SDL_BLENDMODE_BLEND);
 
 	try {
@@ -66,7 +63,6 @@ Game::Game()
 
 Game::~Game()
 {
-	// Los estados se destruyen antes que las texturas y la ventana
 	while (!empty())
 		popState();
 

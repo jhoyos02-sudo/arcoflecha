@@ -1,9 +1,9 @@
 #ifndef MAIN_MENU_STATE_H
 #define MAIN_MENU_STATE_H
 
-#include "menuState.h"
+#include "gameState.h"
 
-class MainMenuState : public MenuState
+class MainMenuState : public GameState
 {
 public:
 	explicit MainMenuState(Game* g);

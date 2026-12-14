@@ -3,7 +3,6 @@
 
 #include "sceneObject.h"
 
-/** Recompensa que desciende y se activa al ser alcanzada por una flecha. */
 class Reward : public SceneObject
 {
 public:

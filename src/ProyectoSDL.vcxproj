@@ -113,7 +113,6 @@
     <ClCompile Include="label.cpp" />
     <ClCompile Include="main.cpp" />
     <ClCompile Include="mainMenuState.cpp" />
-    <ClCompile Include="menuState.cpp" />
     <ClCompile Include="mobileObject.cpp" />
     <ClCompile Include="pauseState.cpp" />
     <ClCompile Include="playState.cpp" />
@@ -141,7 +140,6 @@
     <ClInclude Include="gameStateMachine.h" />
     <ClInclude Include="label.h" />
     <ClInclude Include="mainMenuState.h" />
-    <ClInclude Include="menuState.h" />
     <ClInclude Include="mobileObject.h" />
     <ClInclude Include="pauseState.h" />
     <ClInclude Include="playState.h" />

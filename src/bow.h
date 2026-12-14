@@ -1,31 +1,40 @@
-#pragma once
-#include "vector2D.h"
-#include "texture.h"
-#include "rectangle.h"
+#ifndef BOW_H
+#define BOW_H
+
+#include <SDL3/SDL.h>
+
+#include "eventHandler.h"
 #include "sceneObject.h"
+#include "vector2D.h"
 
-constexpr float const VEL = 0.5f;
+/**
+ * Arco del jugador. Se mueve en vertical con ↑ y ↓, se arma con ← y
+ * dispara con →.
+ */
+class Bow : public SceneObject, public EventHandler
+{
+	static constexpr float SPEED = 1.0f; // px/ms
 
-class Bow : public sceneObject {
-private:
-	Vector2D<float> direccion;
-	bool armado;
-	bool disparaFlecha;
-	int numFlechas;
-	
+	Vector2D<float> direction;
+	bool armed;
+	int numArrows;
 
-public: 
-	Bow(const Rectangle& hit, const Vector2D<float>& vel, Texture* text);	
-	void handleEvent(const SDL_Event& event);
+	void keyPressed(SDL_Keycode key);
+	void keyReleased(SDL_Keycode key);
+	void shoot();
+
+public:
+	Bow(PlayState* state, const Rectangle& h, Texture* text, int arrows);
+
+	void handleEvent(const SDL_Event& event) override;
 	void render() const override;
 	bool update(float delta) override;
 
-	Rectangle getHitbox() const { return hitbox; }
-	bool estaArmado() const { return armado; }
-	bool isShootingArrow() const { return disparaFlecha; }
-	void arrowShot();
-	int getNumFlechas() const { return numFlechas; }
-	void loadArrows(int maxFlechas) { numFlechas = maxFlechas; }
+	// Detiene el movimiento (p. ej. al pausar el juego)
+	void stop();
 
-	Vector2D<float> getPos() const;
+	int getNumArrows() const { return numArrows; }
+	void addArrows(int amount) { numArrows += amount; }
 };
+
+#endif // BOW_H

@@ -1,28 +1,24 @@
 #ifndef BALLOON_H
 #define BALLOON_H
 
-#include <iostream>
-#include "vector2D.h"
-#include "rectangle.h"
-#include "texture.h"
 #include "mobileObject.h"
 
-constexpr const int FRAMES_ANIMACION = 100;
+class Balloon : public mobileObject
+{
+	static constexpr float ANIMATION_PERIOD = 100; // ms entre frames de la explosión
+	static constexpr int EXPLOSION_FRAMES = 6;
 
-class Balloon : public mobileObject {
-private:
 	int color;
 	bool explotado;
 	int frame;
+	float animationTimer;
 
 public:
-	Balloon(const Rectangle& h, const Vector2D<float>& vel, int c, Texture* text);
+	Balloon(PlayState* state, const Rectangle& h, const Vector2D<float>& vel, int c, Texture* text);
 
-	bool hit(const Rectangle& obj);
-
+	bool hit(const Rectangle& obj) override;
 	void render() const override;
-
 	bool update(float delta) override;
 };
 
-#endif
+#endif // BALLOON_H

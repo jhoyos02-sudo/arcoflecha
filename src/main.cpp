@@ -2,39 +2,42 @@
 // Tecnología de la Programación de Videojuegos 1
 // Facultad de Informática UCM
 //
-// Plantilla de proyecto con SDL
-//
+
+#include <exception>
+#include <iostream>
+#include <string>
+
+#include <SDL3/SDL.h>
 
 #include "game.h"
-#include <iostream>
-#include <fstream>
+#include "gameError.h"
 
-int main(int argc, char* argv[])
+namespace
+{
+// Informa al usuario de un error irrecuperable
+void
+reportError(const std::string& message)
+{
+	std::cerr << message << std::endl;
+	SDL_ShowSimpleMessageBox(SDL_MESSAGEBOX_ERROR, "Error", message.c_str(), nullptr);
+}
+}
+
+int
+main(int argc, char* argv[])
 {
 	try {
 		Game game;
-		game.loadLevel(1);
 		game.run();
 	}
-
-	catch (const std::exception& stdError) {
-		std::cout << stdError.what() << std::endl;
+	catch (const GameError& error) {
+		reportError(error.what());
 	}
-
-	catch (FileNotFoundError& fileError) {
-		std::cout << fileError.what() << std::endl;
+	catch (const std::exception& error) {
+		reportError(error.what());
 	}
-
-	catch (FileFormatError& formatError) {
-		std::cout << formatError.what() << std::endl;
-	}
-
-	catch (SDLError& sdlError) {
-		std::cout << sdlError.what() << std::endl;
-	}
-
 	catch (...) {
-		std::cout << "Error desconocido" << std::endl;
+		reportError("Error desconocido");
 	}
 
 	return 0;

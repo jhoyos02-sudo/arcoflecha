@@ -1,67 +1,81 @@
 #include "bow.h"
-#include "arrow.h"
-#include "vector2D.h"
+
 #include "game.h"
+#include "playState.h"
 
-using namespace std;
-
-Bow::Bow(const Rectangle& hit, const Vector2D<float>& vel, Texture* text)
-	: sceneObject(hit, text, nullptr), armado(false), disparaFlecha(false), numFlechas(0), direccion(vel) {}
-
-void
-Bow::handleEvent(const SDL_Event& event) {
-	if (event.type == SDL_EVENT_KEY_DOWN) {
-		//Manejo de inputs
-		switch (event.key.key) {
-		case SDLK_UP:
-			direccion = Vector2D<float>(0, -1);
-			break;
-
-		case SDLK_DOWN:
-			direccion = Vector2D<float>(0, 1);
-			break;
-
-		case SDLK_LEFT:
-			if (numFlechas > 0) armado = true;
-			break;
-
-		case SDLK_RIGHT:
-			if (armado) {
-				armado = false;
-				disparaFlecha = true;
-			}
-			break;
-
-		default: direccion = Vector2D<float>(0, 0);
-		}
-	}
-	else direccion = Vector2D<float>(0, 0);
+Bow::Bow(PlayState* state, const Rectangle& h, Texture* text, int arrows)
+	: SceneObject(state, h, text), direction(0, 0), armed(false), numArrows(arrows)
+{
 }
 
 void
-Bow::render() const {
-	textura->renderFrame(hitbox.to_sdl(), 0, !armado);
+Bow::handleEvent(const SDL_Event& event)
+{
+	if (event.type == SDL_EVENT_KEY_DOWN)
+		keyPressed(event.key.key);
+	else if (event.type == SDL_EVENT_KEY_UP)
+		keyReleased(event.key.key);
+}
+
+void
+Bow::keyPressed(SDL_Keycode key)
+{
+	switch (key) {
+	case SDLK_UP:
+		direction = Vector2D<float>(0, -1);
+		break;
+	case SDLK_DOWN:
+		direction = Vector2D<float>(0, 1);
+		break;
+	case SDLK_LEFT:
+		if (numArrows > 0) armed = true;
+		break;
+	case SDLK_RIGHT:
+		if (armed) shoot();
+		break;
+	default:
+		break;
+	}
+}
+
+void
+Bow::keyReleased(SDL_Keycode key)
+{
+	// Solo se frena si se suelta la tecla de la dirección actual
+	const float dy = direction.getY();
+	if ((key == SDLK_UP && dy < 0) || (key == SDLK_DOWN && dy > 0))
+		stop();
+}
+
+void
+Bow::shoot()
+{
+	armed = false;
+	--numArrows;
+	getState()->shootArrow(hitbox);
+}
+
+void
+Bow::stop()
+{
+	direction = Vector2D<float>(0, 0);
+}
+
+void
+Bow::render() const
+{
+	textura->renderFrame(hitbox.to_sdl(), 0, armed ? 0 : 1);
 }
 
 bool
-Bow::update(float delta){
-	float sigPosY = hitbox.moved(direccion * delta).getTopLeftCorner().getY();
-	
-	// Comprueba que bow no se salga de los limites
-	if (sigPosY >= 0 && sigPosY + hitbox.getHeight() <= Game::WINDOW_HEIGHT) {
-		hitbox.move(direccion * delta);
-	}
+Bow::update(float delta)
+{
+	const Rectangle next = hitbox.moved(direction * (SPEED * delta));
+	const float top = next.getTopLeftCorner().getY();
+
+	// No se sale de la ventana
+	if (top >= 0 && top + next.getHeight() <= Game::WINDOW_HEIGHT)
+		hitbox = next;
 
 	return true;
-}
-
-void 
-Bow::arrowShot() {
-	disparaFlecha = false;
-	numFlechas--;
-}
-
-Vector2D<float>
-Bow::getPos() const {
-	return hitbox.getTopLeftCorner();
 }

@@ -1,19 +1,18 @@
 #ifndef ARROW_H
 #define ARROW_H
 
-#include "vector2D.h"
-#include "texture.h"
-#include "rectangle.h"
 #include "mobileObject.h"
 
-class Game;
+class Arrow : public mobileObject
+{
+	// Fracción de la flecha (desde la punta) que colisiona
+	static constexpr float TIP_FRACTION = 0.2f;
 
-class Arrow : public mobileObject {
-private:
+	Rectangle getTip() const;
 
 public:
-	Arrow(Game* g, const Rectangle& hit, const Vector2D<float>& vel, Texture* text);
-	void render() const override;
+	Arrow(PlayState* state, const Rectangle& h, const Vector2D<float>& vel, Texture* text);
+
 	bool update(float delta) override;
 };
 

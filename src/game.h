@@ -1,40 +1,39 @@
 #ifndef GAME_H
 #define GAME_H
 
-#include <SDL3/SDL.h>
 #include <array>
-#include <istream>
-#include <vector>	
-#include <random>
-#include "rectangle.h"
-#include "arrow.h"
-#include "balloon.h"
-#include "bow.h"
-#include <string>
-#include <SDL3_image/SDL_image.h>
 
-#include "butterfly.h"
+#include <SDL3/SDL.h>
+
+#include "gameStateMachine.h"
 #include "texture.h"
-#include "vector2D.h"
-#include "gameError.h"
-#include "fileFormatError.h"
-#include "fileNotFoundError.h"
-#include "sdlError.h"
-#include <fstream>
-
-// Declaraciones anticipadas
-class Texture;
-class Balloon;
-class Bow;
-class Arrow;
-class Butterfly;
 
 /**
- * Clase principal del juego.
+ * Aplicación SDL: ventana, renderizador, texturas y bucle principal.
+ * Los estados del juego se manejan a través de la pila heredada
+ * (de forma privada) de GameStateMachine.
  */
-class Game
+class Game : public GameStateMachine
 {
 public:
+	enum TextureName
+	{
+		BOW = 0,
+		ARROW,
+		NUM_ARROWS,
+		BALLOON,
+		DIGITS,
+		BUTTERFLY,
+		MENU_BACKGROUND,
+		BUTTON_NEW_GAME,
+		BUTTON_LOAD_GAME,
+		BUTTON_SAVE_GAME,
+		BUTTON_RESUME,
+		BUTTON_MAIN_MENU,
+		BUTTON_EXIT,
+		NUM_TEXTURES
+	};
+
 	// Número de actualizaciones por segundo
 	static constexpr int FRAME_RATE = 30;
 	// Periodo entre actualizaciones en milisegundos
@@ -43,94 +42,69 @@ public:
 	static constexpr int WINDOW_WIDTH = 1200;
 	static constexpr int WINDOW_HEIGHT = 900;
 
-	static constexpr int SCORE_X = 900;
-	static constexpr int SCORE_Y = 900;
-
 	static constexpr float ESCALA_ARCOFLECHA = 0.3f;
 	static constexpr float ARCOFLECHA_OFFSET = 5; // Offset para centrar la flecha en el arco
 	static constexpr float ESCALA_GLOBOS = 0.4f;
 	static constexpr float ESCALA_MARIPOSA = 0.7f;
 
-	static constexpr float COTA_INF_VEL = 0.2f;
-	static constexpr float COTA_SUP_VEL = 0.5f;
-
-	static constexpr float END_TIME = 2000;
-	
-	enum TextureName
-	{
-		BOW = 0,
-		ARROW,
-		NUM_ARROWS,	
-		BALLOON,
-		DIGITS,
-		BUTTERFLY,
-		NUM_TEXTURES
-	};
+	static constexpr const char* WINDOW_TITLE = "Bow & Arrow 3.0";
+	static constexpr const char* IMAGE_ROOT = "../assets/images/";
+	static constexpr const char* LEVEL_ROOT = "../assets/levels/";
 
 private:
-	std::mt19937_64 random;
-
-	SDL_Window* window;
-	SDL_Renderer* renderer;
+	SDL_Window* window = nullptr;
+	SDL_Renderer* renderer = nullptr;
 	std::array<Texture*, NUM_TEXTURES> textures;
+	bool exit = false;
 
-	Bow* arco;
-	std::vector<Arrow*> flechas;
-	std::vector<Balloon*> globos;
-	std::vector<Butterfly*> mariposas;
+	void loadTextures();
+	void releaseTextures();
+	void releaseSDL();
 
-	void render() const;
-	void update();
 	void handleEvents();
-	void apareceGlobo();
-	void apareceMariposas();
-	void disparaFlecha();
-
-	struct Marcador {
-		int puntos;
-		Rectangle rect;
-		Texture* text;
-	};	
-
-	struct BgColor {
-		int rojo;
-		int verde;
-		int azul;
-	};
-
-	Marcador marcador;
-	Texture* texturaFlecha;
-	BgColor bgColor;
-	int globoRetardo;
-	int objetivo;
-	int nivel;
-	int numMariposas;
-	int globoVel;
-	int endTime;
-	bool fin;
-
-	// Elemento del juego
+	void update();
+	void render() const override;
 
 public:
 	Game();
 	~Game();
 
-	// Obtiene una textura por su nombre
+	Game(const Game&) = delete;
+	Game& operator=(const Game&) = delete;
+
+	// Manejo de la pila de estados
+	using GameStateMachine::pushState;
+	using GameStateMachine::replaceState;
+	using GameStateMachine::popState;
+
 	Texture* getTexture(TextureName name) const;
+	SDL_Window* getWindow() const;
 
-	// Ejecuta el bucle principal del juego
+	// Rellena toda la pantalla con un color (para los fondos de los estados)
+	void fillBackground(SDL_Color color) const;
+
+	// Pide terminar la aplicación
+	void quit();
+	// Bucle principal
 	void run();
-
-	void loadLevel(int nivel);
-
-	// Comprueba si hay algún objeto colocado en ese rectángulo
-	void checkCollision(const Rectangle& rect);
 };
 
 inline Texture*
 Game::getTexture(TextureName name) const
 {
 	return textures[name];
+}
+
+inline SDL_Window*
+Game::getWindow() const
+{
+	return window;
+}
+
+inline void
+Game::quit()
+{
+	exit = true;
 }
 
 #endif // GAME_H

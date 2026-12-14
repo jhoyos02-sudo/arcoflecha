@@ -2,19 +2,19 @@
 #define MOBILE_OBJECT_H
 
 #include "sceneObject.h"
-#include <vector>
+#include "vector2D.h"
 
-class mobileObject : public sceneObject
+/// Objeto de la escena con velocidad (en píxeles por milisegundo)
+class mobileObject : public SceneObject
 {
 protected:
 	Vector2D<float> velocidad;
 
 public:
-	mobileObject(const Vector2D<float>& vel, Rectangle hit, Texture* text, Game* g) : sceneObject(hit, text, g), velocidad(vel) {}
-	virtual void render() const override { sceneObject::render(); }
+	mobileObject(PlayState* state, const Rectangle& h, const Vector2D<float>& vel, Texture* text)
+		: SceneObject(state, h, text), velocidad(vel) {}
 
-	virtual bool update(float delta) override;
+	bool update(float delta) override;
 };
 
 #endif // MOBILE_OBJECT_H
-

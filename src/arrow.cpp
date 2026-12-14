@@ -1,23 +1,30 @@
 #include "arrow.h"
+
 #include "game.h"
+#include "playState.h"
 
-Arrow::Arrow(Game* g, const Rectangle& hit, const Vector2D<float>& vel, Texture* text)
-	: mobileObject(vel, hit, text, g) {}
+Arrow::Arrow(PlayState* state, const Rectangle& h, const Vector2D<float>& vel, Texture* text)
+	: mobileObject(state, h, vel, text)
+{
+}
 
-void
-Arrow::render() const {
-	mobileObject::render();
+Rectangle
+Arrow::getTip() const
+{
+	const float tipWidth = hitbox.getWidth() * TIP_FRACTION;
+	const Point2D<> corner = hitbox.getTopLeftCorner();
+
+	return Rectangle(Point2D<>(corner.getX() + hitbox.getWidth() - tipWidth, corner.getY()),
+	                 tipWidth, hitbox.getHeight());
 }
 
 bool
-Arrow::update(float delta) {
+Arrow::update(float delta)
+{
 	mobileObject::update(delta);
 
-	game->checkCollision(hitbox);
+	getState()->checkCollision(getTip());
 
-	if (hitbox.getTopLeftCorner().getX() + hitbox.getWidth() > Game::WINDOW_WIDTH) {
-		return false;
-	}
-
-	return true;
+	// Desaparece al salir por el extremo derecho
+	return hitbox.getTopLeftCorner().getX() <= Game::WINDOW_WIDTH;
 }

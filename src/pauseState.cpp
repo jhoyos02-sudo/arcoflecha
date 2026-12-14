@@ -50,6 +50,7 @@ PauseState::PauseState(Game* g, PlayState* currentPlayState)
 			}
 		});
 	});
+
 	addButton(Game::BUTTON_LOAD_GAME)->connect([this, g]() {
 		FileDialog* dialog = new FileDialog(this);
 		dialog->addFilter("Partidas de Arco y Flecha", "*.save");

@@ -7,7 +7,9 @@
 
 #include <atomic>
 #include <functional>
+#include <mutex>
 #include <string>
+#include <vector>
 
 #include <SDL3/SDL_dialog.h>
 
@@ -23,7 +25,9 @@ public:
 
 private:
 	std::string lastPath;
-	std::atomic<bool> ready;
+	std::string selectedPath;
+	std::mutex pathMutex;
+	std::atomic<bool> ready{ false };
 	Callback callback;
 
 	std::vector<SDL_DialogFileFilter> filters;

@@ -5,6 +5,7 @@
 #include "fileDialog.h"
 
 #include <cstdlib>
+#include <utility>
 
 #include "game.h"
 #include "gameState.h"
@@ -49,7 +50,7 @@ FileDialog::saveFile(Callback cb)
 }
 
 void
-FileDialog::dialogCallback(void* userdata, const char* const* fileList, int filter)
+FileDialog::dialogCallback(void* userdata, const char* const* fileList, int)
 {
 	// Esta función podría ejecutarse en un hilo distinto según la
 	// documentación (y así ocurre en Windows), así que hay que evitar
@@ -60,8 +61,11 @@ FileDialog::dialogCallback(void* userdata, const char* const* fileList, int filt
 	FileDialog* self = static_cast<FileDialog*>(userdata);
 
 	if (fileList != nullptr && *fileList != nullptr) {
-		self->lastPath = *fileList;
-		self->ready = true;
+		{
+			std::lock_guard<std::mutex> lock(self->pathMutex);
+			self->selectedPath = *fileList;
+		}
+		self->ready.store(true, std::memory_order_release);
 	}
 }
 
@@ -72,13 +76,18 @@ FileDialog::render() const
 }
 
 bool
-FileDialog::update(float delta)
+FileDialog::update(float)
 {
-	// Ejecuta el callback si procede
-	if (ready) {
-		ready = false;
-		callback(lastPath);
+	if (ready.exchange(false, std::memory_order_acq_rel)) {
+		std::string path;
+		{
+			std::lock_guard<std::mutex> lock(pathMutex);
+			path = std::move(selectedPath);
+		}
+		lastPath = path;
+		Callback completed = std::move(callback);
 		callback = nullptr;
+		completed(std::move(path));
 	}
 
 	return true;

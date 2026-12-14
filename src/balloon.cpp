@@ -15,6 +15,7 @@ Balloon::hit(const Rectangle& obj)
 
 	explotado = true;
 	getState()->addScore(PlayState::BALLOON_POINTS);
+	getState()->spawnReward(hitbox);
 	return true;
 }
 

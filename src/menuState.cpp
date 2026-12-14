@@ -4,7 +4,15 @@ void
 MenuState::addBackground(Game::TextureName texture)
 {
 	addObject(new Label(this, getGame()->getTexture(texture),
-	                    Rectangle(Point2D<>(0, 0), Game::WINDOW_WIDTH, Game::WINDOW_HEIGHT)));
+						Rectangle(Point2D<>(0, 0), Game::WINDOW_WIDTH, Game::WINDOW_HEIGHT)));
+}
+
+void
+MenuState::addImage(Game::TextureName texture, float x, float y)
+{
+	Texture* image = getGame()->getTexture(texture);
+	addObject(new Label(this, image,
+						Rectangle(Point2D<>(x, y), image->getFrameWidth(), image->getFrameHeight())));
 }
 
 Button*

@@ -20,6 +20,7 @@ protected:
 	explicit MenuState(Game* g) : GameState(g) {}
 
 	void addBackground(Game::TextureName texture);
+	void addImage(Game::TextureName texture, float x, float y);
 	// Añade un botón bajo el último y lo registra como oyente de eventos
 	Button* addButton(Game::TextureName texture);
 };

@@ -34,6 +34,7 @@ public:
 	void stop();
 
 	int getNumArrows() const { return numArrows; }
+	void setNumArrows(int amount) { numArrows = amount; }
 	void addArrows(int amount) { numArrows += amount; }
 };
 

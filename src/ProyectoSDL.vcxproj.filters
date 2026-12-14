@@ -48,6 +48,9 @@
     <ClCompile Include="sceneObject.cpp">
       <Filter>Archivos de código fuente</Filter>
     </ClCompile>
+    <ClCompile Include="reward.cpp">
+      <Filter>Archivos de código fuente</Filter>
+    </ClCompile>
     <ClCompile Include="sdlError.cpp">
       <Filter>Archivos de código fuente</Filter>
     </ClCompile>
@@ -93,6 +96,9 @@
       <Filter>Archivos de encabezado</Filter>
     </ClInclude>
     <ClInclude Include="sceneObject.h">
+      <Filter>Archivos de encabezado</Filter>
+    </ClInclude>
+    <ClInclude Include="reward.h">
       <Filter>Archivos de encabezado</Filter>
     </ClInclude>
     <ClInclude Include="sdlError.h">

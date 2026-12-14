@@ -12,7 +12,9 @@
 #include "fileFormatError.h"
 #include "fileNotFoundError.h"
 #include "game.h"
+#include "gameError.h"
 #include "pauseState.h"
+#include "reward.h"
 
 using namespace std;
 
@@ -33,6 +35,51 @@ PlayState::~PlayState()
 	// Los objetos se destruyen aquí (y no en ~GameState) mientras
 	// sceneObjects sigue existiendo, pues sus destructores se quitan de ella
 	clearObjects();
+}
+
+PlayState*
+PlayState::loadFromFile(Game* game, const string& path)
+{
+	ifstream file(path);
+	if (!file.is_open())
+		throw FileNotFoundError(path);
+
+	string magic;
+	string levelKey;
+	string scoreKey;
+	string arrowsKey;
+	int version;
+	int savedLevel;
+	int savedScore;
+	int savedArrows;
+	if (!(file >> magic >> version >> levelKey >> savedLevel >> scoreKey >> savedScore
+				>> arrowsKey >> savedArrows) || magic != "ARCOFLECHA" || version != 1 ||
+		levelKey != "level" || scoreKey != "score" || arrowsKey != "arrows" ||
+		savedLevel < 1 || savedScore < 0 || savedArrows < 0)
+		throw FileFormatError(path, "1");
+
+	string extra;
+	if (file >> extra)
+		throw FileFormatError(path, "1");
+
+	PlayState* state = new PlayState(game, savedLevel, savedScore);
+	state->bow->setNumArrows(savedArrows);
+	return state;
+}
+
+void
+PlayState::saveToFile(const string& path) const
+{
+	ofstream file(path);
+	if (!file.is_open())
+		throw GameError("No se pudo guardar la partida en " + path);
+
+	file << "ARCOFLECHA 1\n"
+		 << "level " << level << '\n'
+		 << "score " << score << '\n'
+		 << "arrows " << bow->getNumArrows() << '\n';
+	if (!file)
+		throw GameError("No se pudo escribir la partida en " + path);
 }
 
 void
@@ -213,8 +260,10 @@ PlayState::update(float delta)
 	}
 
 	// Estas transiciones pueden reemplazar este estado: nada después
-	if (goal > 0 && score >= goal)
+	if (levelUpRequested || (goal > 0 && score >= goal)) {
+		levelUpRequested = false;
 		goToNextLevel();
+	}
 	else
 		checkOutOfArrows(delta);
 }
@@ -255,7 +304,7 @@ void
 PlayState::pause()
 {
 	bow->stop(); // las teclas se soltarán con la pausa activa
-	getGame()->pushState(new PauseState(getGame()));
+	getGame()->pushState(new PauseState(getGame(), this));
 }
 
 bool
@@ -272,6 +321,32 @@ void
 PlayState::addScore(int points)
 {
 	score = max(0, score + points);
+}
+
+void
+PlayState::spawnReward(const Rectangle& origin)
+{
+	if (uniform_int_distribution<int>(0, 99)(random) >= 20)
+		return;
+
+	Texture* texture = getGame()->getTexture(Game::REWARDS);
+	const float width = texture->getFrameWidth() * 0.5f;
+	const float height = texture->getFrameHeight() * 0.5f;
+	const Point2D<> center = origin.getTopLeftCorner() +
+							 Vector2D<float>(origin.getWidth() / 2, origin.getHeight() / 2);
+	const Rectangle area(Point2D<>(center.getX() - width / 2, center.getY() - height / 2), width, height);
+	const Reward::Type type = uniform_int_distribution<int>(0, 1)(random) == 0
+							  ? Reward::Type::LEVEL_UP : Reward::Type::EXTRA_ARROWS;
+	addObject(new Reward(this, area, type, texture));
+}
+
+void
+PlayState::applyReward(Reward::Type type)
+{
+	if (type == Reward::Type::LEVEL_UP)
+		levelUpRequested = true;
+	else
+		bow->addArrows(3);
 }
 
 //

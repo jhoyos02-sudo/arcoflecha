@@ -23,8 +23,8 @@ Arrow::update(float delta)
 {
 	mobileObject::update(delta);
 
-	getState()->checkCollision(getTip());
+	const bool hit = getState()->checkCollision(getTip());
 
-	// Desaparece al salir por el extremo derecho
-	return hitbox.getTopLeftCorner().getX() <= Game::WINDOW_WIDTH;
+	// Desaparece al chocar o al salir por el extremo derecho
+	return !hit && hitbox.getTopLeftCorner().getX() <= Game::WINDOW_WIDTH;
 }

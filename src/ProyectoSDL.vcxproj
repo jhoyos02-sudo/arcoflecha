@@ -118,6 +118,7 @@
     <ClCompile Include="pauseState.cpp" />
     <ClCompile Include="playState.cpp" />
     <ClCompile Include="rectangle.cpp" />
+    <ClCompile Include="reward.cpp" />
     <ClCompile Include="sceneObject.cpp" />
     <ClCompile Include="sdlError.cpp" />
     <ClCompile Include="texture.cpp" />
@@ -145,6 +146,7 @@
     <ClInclude Include="pauseState.h" />
     <ClInclude Include="playState.h" />
     <ClInclude Include="rectangle.h" />
+    <ClInclude Include="reward.h" />
     <ClInclude Include="sceneObject.h" />
     <ClInclude Include="sdlError.h" />
     <ClInclude Include="texture.h" />

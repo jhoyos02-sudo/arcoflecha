@@ -13,7 +13,7 @@
  * Los estados del juego se manejan a través de la pila heredada
  * (de forma privada) de GameStateMachine.
  */
-class Game : public GameStateMachine
+class Game : private GameStateMachine
 {
 public:
 	enum TextureName
@@ -24,7 +24,10 @@ public:
 		BALLOON,
 		DIGITS,
 		BUTTERFLY,
+		REWARDS,
 		MENU_BACKGROUND,
+		LEVEL_LABEL,
+		SCORE_LABEL,
 		BUTTON_NEW_GAME,
 		BUTTON_LOAD_GAME,
 		BUTTON_SAVE_GAME,

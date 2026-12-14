@@ -10,6 +10,7 @@
 
 #include "gameState.h"
 #include "rectangle.h"
+#include "reward.h"
 #include "sceneObject.h"
 
 class Bow;
@@ -57,6 +58,7 @@ private:
 
 	float balloonTimer = 0;
 	float endTimer = 0;
+	bool levelUpRequested = false;
 
 	static std::string levelPath(int levelNumber);
 	static bool levelExists(int levelNumber);
@@ -83,6 +85,9 @@ public:
 	PlayState(Game* g, int firstLevel = 1, int initialScore = 0);
 	~PlayState() override;
 
+	static PlayState* loadFromFile(Game* game, const std::string& path);
+	void saveToFile(const std::string& path) const;
+
 	using GameState::addObject;
 	// Añade el objeto al estado y a la lista de la escena
 	void addObject(SceneObject* object);
@@ -97,6 +102,8 @@ public:
 	void shootArrow(const Rectangle& bowBox);
 	// Suma (o resta) puntos; la puntuación nunca baja de cero
 	void addScore(int points);
+	void spawnReward(const Rectangle& origin);
+	void applyReward(Reward::Type type);
 };
 
 #endif // PLAY_STATE_H
